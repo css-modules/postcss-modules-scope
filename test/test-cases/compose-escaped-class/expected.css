@@ -1,0 +1,9 @@
+._input__sm\:p-2 { color: red }
+._input__sm\\\:p-2 { color: blue }
+._input__w-1\/2 { width: 50% }
+._input__btn { }
+:export {
+  sm:p-2: _input__sm:p-2;
+  sm\:p-2: _input__sm\:p-2;
+  w-1/2: _input__w-1/2;
+  btn: _input__btn _input__sm:p-2 _input__w-1/2 }
