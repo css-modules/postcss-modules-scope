@@ -1,0 +1,4 @@
+:local(.sm\:p-2) { color: red }
+:local(.sm\\\:p-2) { color: blue }
+:local(.w-1\/2) { width: 50% }
+:local(.btn) { composes: sm\:p-2 w-1\/2 }

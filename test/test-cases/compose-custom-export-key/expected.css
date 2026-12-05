@@ -1,0 +1,8 @@
+._input__first {}
+._input__second {}
+._input__btn { }
+:export {
+  tag\:a: _input__first;
+  tag:a: _input__second;
+  btn: _input__btn _input__first
+}

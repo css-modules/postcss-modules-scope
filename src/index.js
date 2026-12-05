@@ -242,6 +242,10 @@ const plugin = (options = {}) => {
 
             classes.forEach((className) => {
               const global = /^global\(([^)]+)\)$/.exec(className);
+              const localName =
+                generateExportEntry === plugin.generateExportEntry
+                  ? unescape(className)
+                  : className;
 
               if (global) {
                 localNames.forEach((exportedName) => {
@@ -251,9 +255,9 @@ const plugin = (options = {}) => {
                 localNames.forEach((exportedName) => {
                   exports[exportedName].push(className);
                 });
-              } else if (hasOwnProperty.call(exports, className)) {
+              } else if (hasOwnProperty.call(exports, localName)) {
                 localNames.forEach((exportedName) => {
-                  exports[className].forEach((item) => {
+                  exports[localName].forEach((item) => {
                     exports[exportedName].push(item);
                   });
                 });
